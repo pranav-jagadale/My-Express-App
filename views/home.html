@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - Contact Manager</title>
+  <style>
+    :root {
+      --text-light: white;
+      --text-dark: #f0f0f0;
+      --nav-bg-light: rgba(255, 255, 255, 0.2);
+      --nav-bg-dark: rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #00c6ff, #0072ff, #00c6ff, #0072ff);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: var(--text-light);
+      min-height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: var(--nav-bg-light);
+      backdrop-filter: blur(10px);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    .navbar h2 {
+      margin: 0;
+      font-size: 24px;
+      color: white;
+    }
+
+    .mode-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Switch Toggle */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: #0072ff;
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Page Content */
+    .container {
+      text-align: center;
+      padding: 100px 20px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: white;
+      color: #0072ff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s;
+      margin: 10px;
+      animation: zoomIn 1.2s ease-out;
+    }
+
+    .btn:hover {
+      background-color: #0072ff;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Dark mode */
+    .dark-mode {
+      background: #121212;
+      color: var(--text-dark);
+    }
+
+    .dark-mode .navbar {
+      background: var(--nav-bg-dark);
+    }
+
+    .dark-mode .btn {
+      background-color: #333;
+      color: #f0f0f0;
+    }
+
+    .dark-mode .btn:hover {
+      background-color: #f0f0f0;
+      color: #121212;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>Contact Manager</h2>
+    <div class="mode-toggle">
+      <label class="switch">
+        <input type="checkbox" onclick="toggleMode()" id="modeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <div class="container">
+    <h1>Welcome to Contact Manager</h1>
+    <a href="/contact">
+      <button class="btn">Go to Contact Form</button>
+    </a>
+  </div>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+</body>
+</html>
